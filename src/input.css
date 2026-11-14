@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-latin-opsz-normal.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist';src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+@layer base {
+  html { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  h1,h2,h3 { text-wrap:balance; font-optical-sizing:auto; }
+  :focus-visible { outline:3px solid #F0654F; outline-offset:3px; border-radius:6px; }
+  ::selection { background:#F0654F; color:#0B3A40; }
+}
+
+@layer components {
+  .band {
+    background:
+      radial-gradient(60rem 36rem at 88% 8%, rgba(158,214,203,.16), transparent 60%),
+      radial-gradient(40rem 30rem at -5% 110%, rgba(240,101,79,.12), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      #0B3A40;
+  }
+  .hero-name { font-family:Newsreader,Georgia,serif; font-size:clamp(2.7rem,5.2vw,4.4rem); line-height:1; letter-spacing:-.025em; font-weight:400; }
+  .copy { max-width:66ch; line-height:1.78; font-size:1.0625rem; text-wrap:pretty; }
+  .lead { font-family:Newsreader,Georgia,serif; font-size:clamp(1.3rem,2.2vw,1.55rem); line-height:1.5; max-width:46ch; text-wrap:pretty; }
+  .eyebrow { font-size:.8125rem; letter-spacing:.01em; }
+  .card { background:#fff; border:1px solid #D3DCD8; border-radius:1.25rem; transition:box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
+  .card:hover { box-shadow:0 18px 40px -22px rgba(11,58,64,.45); transform:translateY(-3px); border-color:#b9c7c2; }
+  .zoom { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card:hover .zoom, .group:hover .zoom { transform:scale(1.045); }
+  .flow { stroke-dasharray:3 9; animation:flow 5s linear infinite; }
+  .cell { animation:cell 3.6s ease-in-out infinite; animation-delay:calc(var(--d)*.22s); }
+  .enter { animation:enter .45s cubic-bezier(.2,.7,.2,1) both; }
+  .chip { font-size:.8125rem; padding:.3rem .75rem; border-radius:999px; border:1px solid #D3DCD8; background:#fff; }
+  dialog { border:0; padding:0; border-radius:20px; max-width:min(92vw,980px); width:100%; background:#fff; color:#0E2A2F; }
+  dialog::backdrop { background:rgba(11,58,64,.82); backdrop-filter:blur(3px); }
+  @keyframes flow { to { stroke-dashoffset:-96; } }
+  @keyframes cell { 0%,100% { opacity:.28; } 50% { opacity:1; } }
+  @keyframes enter { from { opacity:0; transform:translateY(10px); } }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .cell { opacity:1; } }
+}
+
+@layer components {
+  .panel { background:#fff; border:1px solid #D3DCD8; border-radius:1.25rem; }
+  .glass { border:1px solid rgba(255,255,255,.14); background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)); box-shadow:0 40px 80px -40px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter:blur(2px); }
+  .rv { opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--rd,0ms); }
+  .rv.in { opacity:1; transform:none; }
+  .hv-flow { stroke-dasharray:4 7; }
+  .hv-pulse, .hv-bar, .hv-bar-h, .hv-float, .hv-scan { transform-box:fill-box; }
+  .hv-bar { transform-origin:center; } .hv-bar-h { transform-origin:left center; } .hv-pulse { transform-origin:center; }
+  .card:hover .hv-flow, .live .hv-flow { animation:dashflow 1.2s linear infinite; }
+  .card:hover .hv-scan, .live .hv-scan { animation:scan 2.6s ease-in-out infinite alternate; }
+  .card:hover .hv-pulse, .live .hv-pulse { animation:pulse 1.6s ease-in-out infinite; }
+  .card:hover .hv-bar, .live .hv-bar { animation:bar 1s ease-in-out infinite alternate; }
+  .card:hover .hv-bar:nth-child(odd), .live .hv-bar:nth-child(odd) { animation-duration:1.4s; }
+  .card:hover .hv-bar-h, .live .hv-bar-h { animation:barh 1.4s ease-in-out infinite alternate; }
+  .card:hover .hv-float, .live .hv-float { animation:float 1.8s ease-in-out infinite alternate; }
+  @keyframes dashflow { to { stroke-dashoffset:-22; } }
+  @keyframes scan { to { transform:translateX(230px); } }
+  @keyframes pulse { 50% { opacity:.35; } }
+  @keyframes bar { to { transform:scaleY(.55); } }
+  @keyframes barh { to { transform:scaleX(.7); } }
+  @keyframes float { to { transform:translateY(-7px); } }
+  @media (prefers-reduced-motion:reduce) { .rv { opacity:1; transform:none; } }
+}
+
+@layer components {
+  .fan-l { transform:rotate(-19deg); transform-origin:260px 335px; animation:fanl 1.3s .2s cubic-bezier(.2,.7,.2,1) both; }
+  .fan-r { transform:rotate(19deg); transform-origin:260px 335px; animation:fanr 1.3s .2s cubic-bezier(.2,.7,.2,1) both; }
+  .float-slow { animation:floaty 5s ease-in-out infinite alternate; }
+  @keyframes fanl { from { transform:rotate(0); } }
+  @keyframes fanr { from { transform:rotate(0); } }
+  @keyframes floaty { to { transform:translateY(-8px); } }
+}
+
+@layer components {
+  .orbit { stroke-dasharray:2 10; animation:orbit 30s linear infinite; }
+  .spin-slow { transform-box:fill-box; transform-origin:center; animation:spin 60s linear infinite; }
+  @keyframes orbit { to { stroke-dashoffset:-120; } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+}
